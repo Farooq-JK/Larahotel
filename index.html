@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lara Hotel — Duhok, Iraqi Kurdistan</title>
+<meta name="description" content="Lara Hotel — a cinematic luxury retreat in the mountains of Duhok, Iraqi Kurdistan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Noto+Kufi+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────────────────────── */
+:root{
+  --black:#080808;
+  --d1:#111111;
+  --d2:#1A1919;
+  --d3:#242322;
+  --border:#2E2C2A;
+  --gold:#C9A96E;
+  --gold-l:#DFC090;
+  --gold-d:#8B6533;
+  --white:#F5F0E8;
+  --muted:#9A9080;
+  --dim:#5A5450;
+  --font-en:'Cormorant Garamond',Georgia,serif;
+  --font-body:'Jost',system-ui,sans-serif;
+  --font-ar:'Noto Kufi Arabic',serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ── RESET ──────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--black);color:var(--white);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+[dir=rtl] body{font-family:var(--font-ar)}
+[dir=rtl] .logo-text,[dir=rtl] .hero-name,[dir=rtl] .section-title,
+[dir=rtl] .room-name,[dir=rtl] .venue-name,[dir=rtl] .spa-title{font-family:var(--font-ar)}
+
+/* ── SCROLL REVEAL ──────────────────────────────────────────────────────── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+.reveal-d4{transition-delay:.4s}
+
+/* ── NAV ────────────────────────────────────────────────────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.75rem 3.5rem;
+  transition:background .5s var(--ease),padding .4s var(--ease),backdrop-filter .5s;
+}
+.nav.solid{
+  background:rgba(8,8,8,.92);
+  backdrop-filter:blur(16px);
+  padding:1.1rem 3.5rem;
+  border-bottom:1px solid var(--border);
+}
+.logo-text{
+  font-family:var(--font-en);
+  font-size:1.35rem;font-weight:300;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--white);
+}
+.logo-dot{color:var(--gold)}
+
+.nav-center{display:flex;gap:2.5rem;list-style:none}
+.nav-center a{
+  font-size:.65rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(245,240,232,.6);
+  position:relative;padding-bottom:2px;
+  transition:color .2s;
+}
+.nav-center a::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s var(--ease);
+}
+.nav-center a:hover{color:var(--white)}
+.nav-center a:hover::after{transform:scaleX(1)}
+
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+
+.lang-switcher{display:flex;align-items:center;gap:.25rem}
+.lang-btn{
+  font-family:var(--font-body);
+  font-size:.6rem;font-weight:500;letter-spacing:.1em;
+  color:var(--dim);padding:.25rem .4rem;
+  border:1px solid transparent;
+  border-radius:2px;
+  transition:color .2s,border-color .2s;
+}
+.lang-btn.active,.lang-btn:hover{color:var(--gold);border-color:var(--gold)}
+
+.nav-reserve{
+  font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--black);background:var(--gold);
+  padding:.65rem 1.5rem;
+  transition:background .2s,color .2s;
+}
+.nav-reserve:hover{background:var(--gold-l)}
+
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:4px;min-width:44px;min-height:44px;align-items:center;justify-content:center}
+.nav-burger span{display:block;width:22px;height:1.5px;background:var(--white);transition:transform .3s,opacity .3s}
+
+/* ── HERO ───────────────────────────────────────────────────────────────── */
+.hero{
+  position:relative;height:100svh;min-height:640px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.hero-media{position:absolute;inset:0;z-index:0;}
+.hero-img{
+  width:100%;height:100%;object-fit:cover;object-position:center;
+  transform:scale(1.06);
+  animation:kenBurns 12s ease-out forwards;
+  will-change:transform;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(8,8,8,.15) 0%,rgba(8,8,8,.35) 40%,rgba(8,8,8,.65) 70%,rgba(8,8,8,.92) 100%);
+}
+@keyframes kenBurns{to{transform:scale(1)}}
+
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;padding:0 2rem;
+  display:flex;flex-direction:column;align-items:center;
+}
+.hero-eyebrow{
+  font-family:var(--font-body);
+  font-size:.62rem;font-weight:400;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+  opacity:0;transform:translateY(12px);
+  animation:fadeUp .8s var(--ease) .6s forwards;
+}
+.hero-name{
+  font-family:var(--font-en);
+  font-size:clamp(5rem,14vw,12rem);
+  font-weight:300;line-height:.9;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--white);
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 1s var(--ease) .85s forwards;
+}
+.hero-rule{
+  width:80px;height:1px;background:var(--gold);
+  margin:1.5rem auto;
+  opacity:0;animation:fadeIn .6s var(--ease) 1.3s forwards;
+}
+.hero-hotel{
+  font-family:var(--font-body);
+  font-size:.75rem;font-weight:300;letter-spacing:.55em;text-transform:uppercase;
+  color:rgba(245,240,232,.7);
+  opacity:0;animation:fadeUp .6s var(--ease) 1.45s forwards;
+}
+.hero-tagline{
+  font-family:var(--font-en);
+  font-size:clamp(.95rem,1.4vw,1.15rem);font-weight:300;font-style:italic;
+  color:rgba(245,240,232,.5);
+  margin-top:1.75rem;max-width:380px;line-height:1.65;
+  opacity:0;animation:fadeUp .8s var(--ease) 1.65s forwards;
+}
+[dir=rtl] .hero-tagline{font-family:var(--font-ar);font-style:normal}
+
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+
+/* ── BOOKING BAR ────────────────────────────────────────────────────────── */
+.booking-bar{
+  position:absolute;bottom:0;left:0;right:0;z-index:3;
+  background:rgba(10,10,10,.88);
+  backdrop-filter:blur(20px);
+  border-top:1px solid rgba(201,169,110,.25);
+  padding:1.25rem 3.5rem;
+  display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:0;
+}
+.book-field{
+  display:flex;flex-direction:column;gap:.3rem;
+  padding:.5rem 1.5rem .5rem 0;
+  border-right:1px solid var(--border);
+}
+.book-field:last-of-type{border-right:none;padding-right:0}
+.book-label{font-size:.5rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);}
+.book-input,.book-select{
+  font-family:var(--font-body);font-size:.82rem;font-weight:300;
+  color:var(--white);background:transparent;border:none;outline:none;padding:0;cursor:pointer;width:100%;
+}
+.book-select{appearance:none}
+.book-input::placeholder{color:var(--dim)}
+.book-input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.4) sepia(1) saturate(2) hue-rotate(5deg);cursor:pointer}
+.book-cta{
+  margin-left:1.5rem;background:var(--gold);color:var(--black);
+  font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  padding:.75rem 1.75rem;white-space:nowrap;align-self:center;
+  transition:background .2s;min-width:44px;min-height:44px;
+}
+.book-cta:hover{background:var(--gold-l)}
+
+[dir=rtl] .booking-bar{direction:rtl}
+[dir=rtl] .book-field{padding:.5rem 0 .5rem 1.5rem;border-right:none;border-left:1px solid var(--border)}
+[dir=rtl] .book-field:last-of-type{border-left:none;padding-left:0}
+[dir=rtl] .book-cta{margin-left:0;margin-right:1.5rem}
+
+/* ── SECTION HEADER ─────────────────────────────────────────────────────── */
+.sec-label{font-size:.6rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;display:block;}
+.section-title{font-family:var(--font-en);font-size:clamp(2rem,4vw,3.5rem);font-weight:300;color:var(--white);line-height:1.08;}
+.section-title em{font-style:italic;color:rgba(245,240,232,.55)}
+[dir=rtl] .section-title{font-family:var(--font-ar)}
+
+/* ── ROOMS ──────────────────────────────────────────────────────────────── */
+.rooms-section{padding:8rem 3.5rem 7rem;max-width:1380px;margin:0 auto;}
+.rooms-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:4rem;}
+.rooms-sub{font-size:.88rem;font-weight:300;line-height:1.8;color:var(--muted);max-width:340px;text-align:right;padding-bottom:.5rem;}
+[dir=rtl] .rooms-head{flex-direction:row-reverse}
+[dir=rtl] .rooms-sub{text-align:left}
+
+.rooms-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:4px;}
+.room-card{position:relative;overflow:hidden;background:var(--d2);cursor:pointer;}
+.room-card:nth-child(1){grid-row:1/3;}
+.room-card-img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .7s;filter:brightness(.75);min-height:300px;}
+.room-card:nth-child(1) .room-card-img{min-height:600px}
+.room-card:hover .room-card-img{transform:scale(1.04);filter:brightness(.55)}
+
+.room-card-body{
+  position:absolute;bottom:0;left:0;right:0;padding:1.75rem 2rem;
+  background:linear-gradient(to top,rgba(8,8,8,.96) 0%,transparent 100%);
+  transform:translateY(12px);transition:transform .5s var(--ease);
+}
+.room-card:hover .room-card-body{transform:translateY(0)}
+
+.room-cat{font-size:.55rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.room-name{font-family:var(--font-en);font-size:1.65rem;font-weight:300;color:var(--white);margin-bottom:.5rem}
+[dir=rtl] .room-name{font-family:var(--font-ar)}
+.room-price{font-family:var(--font-en);font-size:1rem;color:rgba(245,240,232,.6);display:flex;align-items:baseline;gap:.35rem;}
+.room-price small{font-family:var(--font-body);font-size:.6rem;font-weight:300;color:var(--dim)}
+.room-cta{
+  display:inline-block;margin-top:1rem;
+  font-size:.6rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--black);background:var(--gold);padding:.55rem 1.1rem;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .3s .06s,transform .3s .06s var(--ease),background .2s;
+}
+.room-card:hover .room-cta{opacity:1;transform:translateY(0)}
+.room-cta:hover{background:var(--gold-l)}
+
+/* ── DINING ─────────────────────────────────────────────────────────────── */
+.dining-section{background:var(--d1)}
+.dining-head{padding:6rem 3.5rem 4rem;max-width:1380px;margin:0 auto;}
+.dining-venue{display:grid;grid-template-columns:1fr 1fr;min-height:520px;}
+.dining-venue:nth-child(even) .venue-image{order:-1}
+[dir=rtl] .dining-venue:nth-child(even) .venue-image{order:0}
+[dir=rtl] .dining-venue:nth-child(odd) .venue-image{order:-1}
+.venue-image{overflow:hidden}
+.venue-image img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease);filter:brightness(.8);}
+.dining-venue:hover .venue-image img{transform:scale(1.03)}
+.venue-content{display:flex;flex-direction:column;justify-content:center;padding:4rem 5rem;background:var(--d2);}
+.venue-badge{font-size:.55rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;}
+.venue-name{font-family:var(--font-en);font-size:clamp(2rem,3.5vw,3rem);font-weight:300;color:var(--white);line-height:1.05;margin-bottom:1.25rem;}
+[dir=rtl] .venue-name{font-family:var(--font-ar)}
+.venue-desc-small{font-size:.68rem;font-weight:400;letter-spacing:.1em;color:var(--gold);margin-bottom:1.5rem;}
+.venue-body{font-size:.88rem;font-weight:300;line-height:1.85;color:var(--muted);max-width:380px;margin-bottom:2.5rem;}
+.btn-outline{
+  display:inline-block;align-self:flex-start;
+  font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--white);border:1px solid rgba(245,240,232,.25);padding:.8rem 1.8rem;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.btn-outline:hover{border-color:var(--gold);background:var(--gold);color:var(--black)}
+
+/* ── SPA ────────────────────────────────────────────────────────────────── */
+.spa-section{position:relative;background:var(--black)}
+.spa-hero{position:relative;height:70vh;min-height:460px;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.spa-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.4);transition:transform .9s var(--ease);}
+.spa-section:hover .spa-img{transform:scale(1.02)}
+.spa-content{position:relative;z-index:2;text-align:center;padding:0 2rem;}
+.spa-label{font-size:.6rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;display:block;}
+.spa-title{font-family:var(--font-en);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;color:var(--white);line-height:1.05;margin-bottom:1.25rem;}
+[dir=rtl] .spa-title{font-family:var(--font-ar)}
+.spa-sub{font-family:var(--font-en);font-size:clamp(.95rem,1.3vw,1.1rem);font-weight:300;font-style:italic;color:rgba(245,240,232,.5);max-width:460px;margin:0 auto 2.5rem;line-height:1.65;}
+[dir=rtl] .spa-sub{font-family:var(--font-ar);font-style:normal}
+
+.spa-stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);}
+.spa-stat{padding:3rem 2rem;text-align:center;border-right:1px solid var(--border);transition:background .3s;}
+.spa-stat:last-child{border-right:none}
+.spa-stat:hover{background:var(--d2)}
+.stat-num{font-family:var(--font-en);font-size:clamp(2rem,4vw,3rem);font-weight:300;color:var(--gold);line-height:1;margin-bottom:.5rem;}
+[dir=rtl] .stat-num{font-family:var(--font-ar)}
+.stat-label{font-size:.65rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);}
+
+/* ── FOOTER ─────────────────────────────────────────────────────────────── */
+.footer{background:var(--d1);border-top:1px solid var(--border);padding:5rem 3.5rem 2.5rem}
+.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:4rem;padding-bottom:4rem;border-bottom:1px solid var(--border);max-width:1380px;margin:0 auto;}
+.footer-brand{font-family:var(--font-en);font-size:1.5rem;font-weight:300;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-bottom:.9rem;}
+.footer-brand span{color:var(--gold)}
+.footer-tagline{font-family:var(--font-en);font-size:.85rem;font-weight:300;font-style:italic;color:var(--dim);max-width:240px;line-height:1.7;margin-bottom:2rem;}
+[dir=rtl] .footer-tagline{font-family:var(--font-ar);font-style:normal}
+.footer-contact-item{display:flex;align-items:flex-start;gap:.65rem;font-size:.78rem;font-weight:300;color:rgba(245,240,232,.38);margin-bottom:.55rem;transition:color .2s;}
+.footer-contact-item:hover{color:var(--gold)}
+.footer-contact-item svg{flex-shrink:0;margin-top:2px}
+.footer-col-head{font-size:.55rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.footer-links a{font-size:.8rem;font-weight:300;color:rgba(245,240,232,.35);transition:color .2s;}
+.footer-links a:hover{color:var(--white)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:2rem;max-width:1380px;margin:0 auto;}
+.footer-copy{font-size:.68rem;color:var(--dim)}
+.footer-socials{display:flex;gap:.75rem}
+.footer-social{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);color:var(--dim);transition:color .2s,border-color .2s;}
+.footer-social:hover{color:var(--gold);border-color:var(--gold)}
+.footer-social svg{width:14px;height:14px}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────────────── */
+@media(max-width:1100px){
+  .nav{padding:1.5rem 2rem}.nav.solid{padding:1rem 2rem}
+  .nav-center{gap:1.75rem}
+  .booking-bar{grid-template-columns:1fr 1fr;gap:.5rem 1rem;padding:1.25rem 2rem;}
+  .book-field{border-right:none;padding-right:0;border-bottom:1px solid var(--border);padding-bottom:.75rem}
+  .book-field:nth-child(3),.book-field:nth-child(4){border-bottom:none;padding-bottom:0}
+  .book-cta{grid-column:1/-1;margin-left:0;margin-top:.5rem;padding:1rem;text-align:center;min-height:44px}
+  [dir=rtl] .book-cta{margin-right:0}
+  .rooms-section{padding:7rem 2rem 5rem}
+  .rooms-head{flex-direction:column;align-items:flex-start;gap:1rem}
+  [dir=rtl] .rooms-head{flex-direction:column;align-items:flex-end}
+  .rooms-sub{text-align:left;max-width:none}
+  [dir=rtl] .rooms-sub{text-align:right}
+  .rooms-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .room-card:nth-child(1){grid-row:auto}
+  .room-card-body{transform:translateY(0)}
+  .room-cta{opacity:1;transform:none}
+  .dining-venue{grid-template-columns:1fr}
+  .dining-venue:nth-child(even) .venue-image{order:0}
+  [dir=rtl] .dining-venue .venue-image{order:0}
+  .venue-image{height:340px}
+  .venue-content{padding:3rem 2rem}
+  .venue-body{max-width:none}
+  .spa-stats-row{grid-template-columns:1fr 1fr}
+  .spa-stat:nth-child(2){border-right:none}
+  .spa-stat:nth-child(3){border-top:1px solid var(--border)}
+  .spa-stat:nth-child(4){border-top:1px solid var(--border);border-right:none}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:3rem}
+  .footer{padding:4rem 2rem 2rem}
+}
+
+@media(max-width:640px){
+  .nav{padding:1.25rem 1.5rem}.nav.solid{padding:.875rem 1.5rem}
+  .nav-center,.nav-reserve{display:none}
+  .nav-burger{display:flex}
+  .hero-tagline{display:none}
+  .booking-bar{grid-template-columns:1fr;padding:1rem 1.5rem}
+  .book-field{border-bottom:1px solid var(--border)!important;padding:.65rem 0}
+  .book-field:last-of-type{border-bottom:none!important}
+  .book-cta{grid-column:1;margin-top:.75rem}
+  .rooms-section{padding:5rem 1.5rem 4rem}
+  .rooms-grid{gap:2px}
+  .dining-head{padding:4rem 1.5rem 2.5rem}
+  .venue-content{padding:2.5rem 1.5rem}
+  .spa-stats-row{grid-template-columns:1fr 1fr}
+  .spa-stat{padding:2rem 1rem}
+  .footer{padding:3.5rem 1.5rem 2rem}
+  .footer-grid{grid-template-columns:1fr;gap:2.5rem}
+  .footer-bottom{flex-direction:column;gap:1.25rem;align-items:flex-start}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="main-nav" aria-label="Main navigation">
+  <a href="#" class="logo-text" aria-label="Lara Hotel">LARA<span class="logo-dot">·</span>HOTEL</a>
+  <ul class="nav-center" role="list">
+    <li><a href="#rooms"  data-i18n="navRooms">Rooms</a></li>
+    <li><a href="#dining" data-i18n="navDining">Dining</a></li>
+    <li><a href="#spa"    data-i18n="navSpa">Spa</a></li>
+    <li><a href="#footer" data-i18n="navContact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switcher" aria-label="Select language">
+      <button class="lang-btn active" data-lang="en" aria-label="English">EN</button>
+      <button class="lang-btn" data-lang="ar" aria-label="Arabic" style="font-family:var(--font-ar)">عر</button>
+      <button class="lang-btn" data-lang="ku" aria-label="Kurdish" style="font-family:var(--font-ar)">کو</button>
+    </div>
+    <a href="#booking-bar" class="nav-reserve" data-i18n="navReserve">Reserve</a>
+    <button class="nav-burger" aria-label="Open menu" id="burger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" aria-label="Lara Hotel hero" id="hero">
+  <div class="hero-media" aria-hidden="true">
+    <img id="hero-img" class="hero-img"
+      src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1800&q=80"
+      alt="Dramatic mountain landscape of Iraqi Kurdistan at golden hour"
+      width="1800" height="1200" fetchpriority="high">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="eyebrow">Duhok · Iraqi Kurdistan</p>
+    <h1 class="hero-name" data-i18n="heroName">LARA</h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="hero-hotel" data-i18n="heroHotel">HOTEL</p>
+    <p class="hero-tagline" data-i18n="heroTagline">An extraordinary refuge in the heart of Kurdistan</p>
+  </div>
+  <div class="booking-bar" id="booking-bar" role="search" aria-label="Room availability search">
+    <div class="book-field">
+      <label class="book-label" for="b-checkin" data-i18n="bCheckin">Check-in</label>
+      <input class="book-input" type="date" id="b-checkin" name="checkin">
+    </div>
+    <div class="book-field">
+      <label class="book-label" for="b-checkout" data-i18n="bCheckout">Check-out</label>
+      <input class="book-input" type="date" id="b-checkout" name="checkout">
+    </div>
+    <div class="book-field">
+      <label class="book-label" for="b-guests" data-i18n="bGuests">Guests</label>
+      <select class="book-select" id="b-guests" name="guests">
+        <option data-i18n="g1">1 Guest</option>
+        <option data-i18n="g2" selected>2 Guests</option>
+        <option data-i18n="g3">3 Guests</option>
+        <option data-i18n="g4">4 Guests</option>
+        <option data-i18n="g5">5+ Guests</option>
+      </select>
+    </div>
+    <div class="book-field">
+      <label class="book-label" for="b-room" data-i18n="bRoom">Room Type</label>
+      <select class="book-select" id="b-room" name="room">
+        <option value="" data-i18n="rAll">All Rooms</option>
+        <option value="standard" data-i18n="rStd">Standard Room</option>
+        <option value="deluxe"   data-i18n="rDlx">Deluxe Suite</option>
+        <option value="junior"   data-i18n="rJnr">Junior Suite</option>
+        <option value="pres"     data-i18n="rPrs">Presidential Suite</option>
+      </select>
+    </div>
+    <button class="book-cta" type="button" data-i18n="bCta">Check Availability</button>
+  </div>
+</section>
+
+<section class="rooms-section" id="rooms" aria-labelledby="rooms-title">
+  <div class="rooms-head">
+    <div>
+      <span class="sec-label reveal" data-i18n="roomsLabel">Accommodation</span>
+      <h2 class="section-title reveal" id="rooms-title" data-i18n="roomsTitle">Rooms &amp; Suites</h2>
+    </div>
+    <p class="rooms-sub reveal" data-i18n="roomsSub">67 rooms and suites, each a sanctuary of calm — appointed with the finest materials, framing views of the Zagros.</p>
+  </div>
+  <div class="rooms-grid" role="list">
+    <article class="room-card reveal" role="listitem">
+      <img class="room-card-img"
+        src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80"
+        alt="Deluxe Suite — mountain view and king bed" loading="lazy" width="800" height="1200">
+      <div class="room-card-body">
+        <p class="room-cat" data-i18n="r0cat">From 120 m²</p>
+        <h3 class="room-name" data-i18n="r0name">Deluxe Suite</h3>
+        <p class="room-price" data-i18n="r0price">$320 <small data-i18n="perNight">/ night</small></p>
+        <a href="#booking-bar" class="room-cta" data-i18n="reserve">Reserve</a>
+      </div>
+    </article>
+    <article class="room-card reveal reveal-d1" role="listitem">
+      <img class="room-card-img"
+        src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
+        alt="Junior Suite with sitting area" loading="lazy" width="800" height="600">
+      <div class="room-card-body">
+        <p class="room-cat" data-i18n="r1cat">From 65 m²</p>
+        <h3 class="room-name" data-i18n="r1name">Junior Suite</h3>
+        <p class="room-price" data-i18n="r1price">$195 <small data-i18n="perNight">/ night</small></p>
+        <a href="#booking-bar" class="room-cta" data-i18n="reserve">Reserve</a>
+      </div>
+    </article>
+    <article class="room-card reveal reveal-d2" role="listitem">
+      <img class="room-card-img"
+        src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80"
+        alt="Presidential Suite with panoramic terrace" loading="lazy" width="800" height="600">
+      <div class="room-card-body">
+        <p class="room-cat" data-i18n="r2cat">From 280 m²</p>
+        <h3 class="room-name" data-i18n="r2name">Presidential Suite</h3>
+        <p class="room-price" data-i18n="r2price">$950 <small data-i18n="perNight">/ night</small></p>
+        <a href="#booking-bar" class="room-cta" data-i18n="reserve">Reserve</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="dining" aria-labelledby="dining-title" class="dining-section">
+  <div class="dining-head">
+    <span class="sec-label reveal" data-i18n="diningLabel">Dining</span>
+    <h2 class="section-title reveal" id="dining-title" data-i18n="diningTitle">Culinary <em>Excellence</em></h2>
+  </div>
+  <div class="dining-venue">
+    <div class="venue-content reveal">
+      <p class="venue-badge" data-i18n="v0badge">Fine Dining · 7th Floor</p>
+      <h3 class="venue-name" data-i18n="v0name">Zagros</h3>
+      <p class="venue-desc-small" data-i18n="v0sub">Tasting Menu · À la Carte · Wine Cellar</p>
+      <p class="venue-body" data-i18n="v0body">Our head chef reinterprets the rich culinary traditions of Iraqi Kurdistan — pomegranate-braised lamb, saffron-scented rice, and pastries fragrant with cardamom and mountain herbs.</p>
+      <a href="#footer" class="btn-outline" data-i18n="exploreMenu">Explore Menu</a>
+    </div>
+    <div class="venue-image">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80"
+           alt="Zagros fine dining restaurant" loading="lazy" width="900" height="700">
+    </div>
+  </div>
+  <div class="dining-venue">
+    <div class="venue-image">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80"
+           alt="Çarşî all-day café atmosphere" loading="lazy" width="900" height="700">
+    </div>
+    <div class="venue-content reveal">
+      <p class="venue-badge" data-i18n="v1badge">All-Day Café · Ground Floor</p>
+      <h3 class="venue-name" data-i18n="v1name">Çarşî</h3>
+      <p class="venue-desc-small" data-i18n="v1sub">Breakfast · Lunch · Afternoon Tea</p>
+      <p class="venue-body" data-i18n="v1body">A relaxed gathering place inspired by the great bazaars of Kurdistan — fresh breads baked at dawn, mountain cheeses, and coffee brewed in the traditional way over open coals.</p>
+      <a href="#footer" class="btn-outline" data-i18n="exploreMenu">Explore Menu</a>
+    </div>
+  </div>
+</section>
+
+<section id="spa" aria-labelledby="spa-title" class="spa-section">
+  <div class="spa-hero">
+    <img class="spa-img"
+      src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1800&q=80"
+      alt="Lara Spa — hammam and treatment rooms" loading="lazy" width="1800" height="900">
+    <div class="spa-content reveal">
+      <span class="spa-label" data-i18n="spaLabel">Spa &amp; Wellness</span>
+      <h2 class="spa-title" id="spa-title" data-i18n="spaTitle">Restore &amp; Renew</h2>
+      <p class="spa-sub" data-i18n="spaSub">Lara Spa draws on ancient Kurdish healing traditions — mountain herb wraps, hammam rituals, and stone therapies from the Zagros.</p>
+      <a href="#footer" class="btn-outline" data-i18n="bookSpa">Book a Treatment</a>
+    </div>
+  </div>
+  <div class="spa-stats-row" role="list">
+    <div class="spa-stat reveal" role="listitem">
+      <p class="stat-num" data-i18n="s0n">12</p>
+      <p class="stat-label" data-i18n="s0l">Treatment Rooms</p>
+    </div>
+    <div class="spa-stat reveal reveal-d1" role="listitem">
+      <p class="stat-num" data-i18n="s1n">25m</p>
+      <p class="stat-label" data-i18n="s1l">Lap Pool</p>
+    </div>
+    <div class="spa-stat reveal reveal-d2" role="listitem">
+      <p class="stat-num" data-i18n="s2n">4</p>
+      <p class="stat-label" data-i18n="s2l">Wellness Rituals</p>
+    </div>
+    <div class="spa-stat reveal reveal-d3" role="listitem">
+      <p class="stat-num" data-i18n="s3n">24h</p>
+      <p class="stat-label" data-i18n="s3l">Fitness Centre</p>
+    </div>
+  </div>
+</section>
+
+<footer id="footer" class="footer" aria-label="Site footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand">LARA<span>·</span>HOTEL</p>
+      <p class="footer-tagline" data-i18n="footerTagline">Where luxury meets the mountains of Kurdistan</p>
+      <p class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="footerAddr">Zakho Street, Duhok, Kurdistan Region, Iraq</span>
+      </p>
+      <a href="tel:+9647501234567" class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.5 12 19.79 19.79 0 011.21 3.37 2 2 0 013.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +964 750 123 4567
+      </a>
+      <a href="mailto:reservations@larahotel.com" class="footer-contact-item">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        reservations@larahotel.com
+      </a>
+    </div>
+    <div>
+      <p class="footer-col-head" data-i18n="fExplore">Explore</p>
+      <ul class="footer-links">
+        <li><a href="#rooms"  data-i18n="navRooms">Rooms &amp; Suites</a></li>
+        <li><a href="#dining" data-i18n="navDining">Dining</a></li>
+        <li><a href="#spa"    data-i18n="navSpa">Spa &amp; Wellness</a></li>
+        <li><a href="#footer" data-i18n="fGallery">Gallery</a></li>
+        <li><a href="#footer" data-i18n="fEvents">Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-head" data-i18n="fStay">Stay</p>
+      <ul class="footer-links">
+        <li><a href="#booking-bar" data-i18n="fReserve">Reserve a Room</a></li>
+        <li><a href="#footer"      data-i18n="fGroup">Group Bookings</a></li>
+        <li><a href="#footer"      data-i18n="fLoyalty">Loyalty Programme</a></li>
+        <li><a href="#footer"      data-i18n="fGifts">Gift Cards</a></li>
+        <li><a href="#footer"      data-i18n="fOffers">Special Offers</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-head" data-i18n="fInfo">Information</p>
+      <ul class="footer-links">
+        <li><a href="#footer" data-i18n="fAbout">About Lara Hotel</a></li>
+        <li><a href="#footer" data-i18n="fPress">Press &amp; Media</a></li>
+        <li><a href="#footer" data-i18n="fCareers">Careers</a></li>
+        <li><a href="#footer" data-i18n="fPrivacy">Privacy Policy</a></li>
+        <li><a href="#footer" data-i18n="fTerms">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" data-i18n="fCopy">© 2025 Lara Hotel, Duhok. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="footer-social" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="#" class="footer-social" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" class="footer-social" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  en:{
+    dir:'ltr',lang:'en',
+    navRooms:'Rooms',navDining:'Dining',navSpa:'Spa',navContact:'Contact',navReserve:'Reserve',
+    eyebrow:'Duhok · Iraqi Kurdistan',
+    heroName:'LARA',heroHotel:'HOTEL',
+    heroTagline:'An extraordinary refuge in the heart of Kurdistan',
+    bCheckin:'Check-in',bCheckout:'Check-out',bGuests:'Guests',bRoom:'Room Type',
+    bCta:'Check Availability',
+    g1:'1 Guest',g2:'2 Guests',g3:'3 Guests',g4:'4 Guests',g5:'5+ Guests',
+    rAll:'All Rooms',rStd:'Standard Room',rDlx:'Deluxe Suite',rJnr:'Junior Suite',rPrs:'Presidential Suite',
+    roomsLabel:'Accommodation',roomsTitle:'Rooms & Suites',
+    roomsSub:'67 rooms and suites, each a sanctuary of calm — appointed with the finest materials, framing views of the Zagros.',
+    r0cat:'From 120 m²',r0name:'Deluxe Suite',r0price:'$320',
+    r1cat:'From 65 m²',r1name:'Junior Suite',r1price:'$195',
+    r2cat:'From 280 m²',r2name:'Presidential Suite',r2price:'$950',
+    perNight:'/ night',reserve:'Reserve',
+    diningLabel:'Dining',diningTitle:'Culinary',
+    v0badge:'Fine Dining · 7th Floor',v0name:'Zagros',
+    v0sub:'Tasting Menu · À la Carte · Wine Cellar',
+    v0body:'Our head chef reinterprets the rich culinary traditions of Iraqi Kurdistan — pomegranate-braised lamb, saffron-scented rice, and pastries fragrant with cardamom and mountain herbs.',
+    v1badge:'All-Day Café · Ground Floor',v1name:'Çarşî',
+    v1sub:'Breakfast · Lunch · Afternoon Tea',
+    v1body:'A relaxed gathering place inspired by the great bazaars of Kurdistan — fresh breads baked at dawn, mountain cheeses, and coffee brewed in the traditional way over open coals.',
+    exploreMenu:'Explore Menu',
+    spaLabel:'Spa & Wellness',spaTitle:'Restore & Renew',
+    spaSub:'Lara Spa draws on ancient Kurdish healing traditions — mountain herb wraps, hammam rituals, and stone therapies from the Zagros.',
+    bookSpa:'Book a Treatment',
+    s0n:'12',s0l:'Treatment Rooms',s1n:'25m',s1l:'Lap Pool',s2n:'4',s2l:'Wellness Rituals',s3n:'24h',s3l:'Fitness Centre',
+    footerTagline:'Where luxury meets the mountains of Kurdistan',
+    footerAddr:'Zakho Street, Duhok, Kurdistan Region, Iraq',
+    fExplore:'Explore',fStay:'Stay',fInfo:'Information',
+    fGallery:'Gallery',fEvents:'Events & Weddings',fReserve:'Reserve a Room',
+    fGroup:'Group Bookings',fLoyalty:'Loyalty Programme',fGifts:'Gift Cards',fOffers:'Special Offers',
+    fAbout:'About Lara Hotel',fPress:'Press & Media',fCareers:'Careers',fPrivacy:'Privacy Policy',fTerms:'Terms of Use',
+    fCopy:'© 2025 Lara Hotel, Duhok. All rights reserved.'
+  },
+  ar:{
+    dir:'rtl',lang:'ar',
+    navRooms:'الغرف',navDining:'المطاعم',navSpa:'السبا',navContact:'اتصل بنا',navReserve:'احجز',
+    eyebrow:'دهوك · كردستان العراق',
+    heroName:'لارا',heroHotel:'فندق',
+    heroTagline:'ملاذ استثنائي في قلب كردستان',
+    bCheckin:'تاريخ الوصول',bCheckout:'تاريخ المغادرة',bGuests:'الضيوف',bRoom:'نوع الغرفة',
+    bCta:'تحقق من التوفر',
+    g1:'ضيف واحد',g2:'ضيفان',g3:'٣ ضيوف',g4:'٤ ضيوف',g5:'٥+ ضيوف',
+    rAll:'جميع الغرف',rStd:'غرفة عادية',rDlx:'جناح ديلوكس',rJnr:'جناح جونيور',rPrs:'الجناح الرئاسي',
+    roomsLabel:'الإقامة',roomsTitle:'الغرف والأجنحة',
+    roomsSub:'٦٧ غرفة وجناحاً، كل منها ملاذ هادئ — مجهزة بأفضل المواد، تُطل على جبال زاغروس.',
+    r0cat:'من ١٢٠ م²',r0name:'جناح ديلوكس',r0price:'$٣٢٠',
+    r1cat:'من ٦٥ م²',r1name:'جناح جونيور',r1price:'$١٩٥',
+    r2cat:'من ٢٨٠ م²',r2name:'الجناح الرئاسي',r2price:'$٩٥٠',
+    perNight:'/ الليلة',reserve:'احجز',
+    diningLabel:'المطاعم',diningTitle:'التميز الطهوي',
+    v0badge:'مطعم راقٍ · الطابق السابع',v0name:'زاغروس',
+    v0sub:'قائمة التذوق · آلا كارت · قبو النبيذ',
+    v0body:'يُعيد طاهينا الرئيسي تفسير التقاليد الطهوية الغنية لكردستان العراق — لحم الضأن المطهو مع الرمان والأرز المعطر بالزعفران والمعجنات العطرة بالهيل وأعشاب الجبال.',
+    v1badge:'كافيه طوال اليوم · الطابق الأرضي',v1name:'تشارشي',
+    v1sub:'الإفطار · الغداء · شاي العصر',
+    v1body:'مكان تجمع مريح مستوحى من أسواق كردستان الكبرى — خبز طازج يُخبز عند الفجر وجبن جبلي وقهوة تُحضر بالطريقة التقليدية.',
+    exploreMenu:'استكشف القائمة',
+    spaLabel:'السبا والعافية',spaTitle:'الاسترخاء والتجديد',
+    spaSub:'يستمد سبا لارا من تقاليد الشفاء الكردية القديمة — ملفوفات الأعشاب الجبلية وطقوس الحمام التركي والعلاجات الحجرية من زاغروس.',
+    bookSpa:'احجز جلسة علاجية',
+    s0n:'١٢',s0l:'غرف العلاج',s1n:'٢٥م',s1l:'حوض السباحة',s2n:'٤',s2l:'طقوس العافية',s3n:'٢٤س',s3l:'مركز اللياقة',
+    footerTagline:'حيث تلتقي الفخامة بجبال كردستان',
+    footerAddr:'شارع زاخو، دهوك، إقليم كردستان، العراق',
+    fExplore:'استكشف',fStay:'أقم',fInfo:'معلومات',
+    fGallery:'المعرض',fEvents:'الفعاليات والأعراس',fReserve:'احجز غرفة',
+    fGroup:'حجوزات المجموعات',fLoyalty:'برنامج الولاء',fGifts:'بطاقات هدايا',fOffers:'عروض خاصة',
+    fAbout:'عن فندق لارا',fPress:'الصحافة والإعلام',fCareers:'وظائف',fPrivacy:'سياسة الخصوصية',fTerms:'الشروط والأحكام',
+    fCopy:'© ٢٠٢٥ فندق لارا، دهوك. جميع الحقوق محفوظة.'
+  },
+  ku:{
+    dir:'rtl',lang:'ku',
+    navRooms:'ژووره‌كان',navDining:'چێشتخانه‌',navSpa:'سپا',navContact:'پەیوەندی',navReserve:'حجز',
+    eyebrow:'دهوک · کوردستانی عێراق',
+    heroName:'لارا',heroHotel:'هوتێل',
+    heroTagline:'پاشکۆیه‌کی بێ‌وێنه‌ له‌ دڵی کوردستان',
+    bCheckin:'ڕۆژی هاتن',bCheckout:'ڕۆژی چوون',bGuests:'میوانان',bRoom:'جۆری ژووره‌',
+    bCta:'پشکنینی بوونی شوێن',
+    g1:'١ میوان',g2:'٢ میوان',g3:'٣ میوان',g4:'٤ میوان',g5:'٥+ میوان',
+    rAll:'هه‌موو ژووره‌كان',rStd:'ژووری ئاسایی',rDlx:'سوییتی دیلوکس',rJnr:'سوییتی جونیۆر',rPrs:'سوییتی سه‌رۆکی',
+    roomsLabel:'جێگه‌ی مانه‌وه‌',roomsTitle:'ژووره‌كان و سوییتەكان',
+    roomsSub:'٦٧ ژوور و سوییت، هه‌ریه‌کیان شوێنێکی ئارامه‌ — به‌ باشترین کەلوپەل داڕێژراو، پیشاندانی دیمەنی کووه‌های زاگرۆس.',
+    r0cat:'له‌ ١٢٠ م²',r0name:'سوییتی دیلوکس',r0price:'$٣٢٠',
+    r1cat:'له‌ ٦٥ م²',r1name:'سوییتی جونیۆر',r1price:'$١٩٥',
+    r2cat:'له‌ ٢٨٠ م²',r2name:'سوییتی سه‌رۆکی',r2price:'$٩٥٠',
+    perNight:'/ شه‌و',reserve:'حجز',
+    diningLabel:'چێشتخانه‌',diningTitle:'باشترینی خواردن',
+    v0badge:'چێشتخانه‌ی باڵا · نۆژنه‌ی حه‌وتهم',v0name:'زاگرۆس',
+    v0sub:'مینووی تامکردن · آلا کارت · مه‌خزەنی شەراب',
+    v0body:'سه‌رۆک کووکێکمان سنووری خواردنی کوردستانی عێراق له‌ نوێ شێواو دەکاتەوە — گۆشتی مه‌ڕ له‌گه‌ڵ هه‌ناری و برنجی زه‌عفه‌ران و شیرینیه‌کانی بۆنی هێڵ و گیاکانی کووه‌.',
+    v1badge:'کافێی هه‌موو ڕۆژ · نۆژنه‌ی یه‌کهم',v1name:'چارشی',
+    v1sub:'به‌یانیخواردن · ناوه‌ڕۆ · چایی ئیواره‌',
+    v1body:'شوێنێکی ئاسوده‌ی کۆبوونه‌وه‌ له‌سه‌ر بازاره‌کانی گه‌وره‌ی کوردستان — نانی تازه‌ی سپێده‌دهمی ئه‌مڕۆ و پنیری کووه‌ و قاوه‌ی شێوازی کۆنی.',
+    exploreMenu:'مینوو ببینه‌',
+    spaLabel:'سپا و تەندروستی',spaTitle:'ئارام و نوێبوونه‌وه‌',
+    spaSub:'سپای لارا له‌ سوننه‌تی دوای کووردیه‌کانی کووه‌هه‌لگری پشت ده‌به‌ستێت — پێچی گیاکانی کووه‌، تیمارگه‌ی حه‌مام و ده‌رمانی بەردی زاگرۆس.',
+    bookSpa:'حجزی ده‌رمانگه‌',
+    s0n:'١٢',s0l:'ژووری ده‌رمانگه‌',s1n:'٢٥م',s1l:'که‌وه‌ی مه‌لەوانه‌',s2n:'٤',s2l:'تیمارگه‌ی ته‌ندروستی',s3n:'٢٤س',s3l:'ناوه‌ندی گه‌شه‌سه‌ندنی جه‌سته‌',
+    footerTagline:'شوێنێك که‌ فاخره‌تی لەگه‌ڵ کووه‌کانی کوردستان دەکات',
+    footerAddr:'شاره‌ی زاخو، دهوک، هه‌رێمی کوردستان، عێراق',
+    fExplore:'سه‌یر بکه‌',fStay:'مان',fInfo:'زانیاری',
+    fGallery:'گه‌لری',fEvents:'ڕووداو و هه‌ڵده‌ردان',fReserve:'حجزی ژووره‌',
+    fGroup:'حجزی گروپ',fLoyalty:'پرۆگرامی دڵسۆزی',fGifts:'کارتی دیاری',fOffers:'پێشکه‌شه‌ی تایبه‌ت',
+    fAbout:'دەرباره‌ی هوتێلی لارا',fPress:'چاپ و میدیا',fCareers:'کاری',fPrivacy:'سیاسه‌تی پرایڤەسی',fTerms:'مه‌رج و مه‌رجه‌کان',
+    fCopy:'© ٢٠٢٥ هوتێلی لارا، دهوک. هه‌موو مافه‌کانی دابه‌زینراون.'
+  }
+};
+
+let currentLang = 'en';
+
+function applyLang(lang) {
+  const d = T[lang];
+  if (!d) return;
+  currentLang = lang;
+  const root = document.getElementById('root');
+  root.setAttribute('lang', d.lang);
+  root.setAttribute('dir', d.dir);
+  document.body.style.transition = 'opacity .25s';
+  document.body.style.opacity = '0';
+  setTimeout(() => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.dataset.i18n;
+      if (d[k] !== undefined) el.textContent = d[k];
+    });
+    ['r0','r1','r2'].forEach(prefix => {
+      const priceEl = document.querySelector(`[data-i18n="${prefix}price"]`);
+      if (priceEl) {
+        priceEl.textContent = d[prefix+'price'] + ' ';
+        const sm = document.createElement('small');
+        sm.dataset.i18n = 'perNight';
+        sm.textContent = d['perNight'];
+        priceEl.appendChild(sm);
+      }
+    });
+    const guestSel = document.getElementById('b-guests');
+    if (guestSel) ['g1','g2','g3','g4','g5'].forEach((k,i) => { if (guestSel.options[i]) guestSel.options[i].text = d[k]; });
+    const roomSel = document.getElementById('b-room');
+    if (roomSel) ['rAll','rStd','rDlx','rJnr','rPrs'].forEach((k,i) => { if (roomSel.options[i]) roomSel.options[i].text = d[k]; });
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+    document.body.style.opacity = '1';
+  }, 250);
+}
+
+document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
+
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => nav.classList.toggle('solid', window.scrollY > 80), { passive: true });
+
+const heroImg = document.getElementById('hero-img');
+window.addEventListener('scroll', () => {
+  if (window.scrollY < window.innerHeight) heroImg.style.transform = `scale(1) translateY(${window.scrollY * 0.22}px)`;
+}, { passive: true });
+
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const pad = n => String(n).padStart(2,'0');
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+const dayAfter = new Date(); dayAfter.setDate(dayAfter.getDate()+2);
+const cin = document.getElementById('b-checkin');
+const cout = document.getElementById('b-checkout');
+if (cin)  { cin.min = fmt(tomorrow); cin.value = fmt(tomorrow); }
+if (cout) { cout.min = fmt(dayAfter); cout.value = fmt(dayAfter); }
+cin?.addEventListener('change', () => {
+  const next = new Date(cin.value); next.setDate(next.getDate()+1);
+  cout.min = fmt(next);
+  if (cout.value && new Date(cout.value) <= new Date(cin.value)) cout.value = fmt(next);
+});
+</script>
+</body>
+</html>
